@@ -1,6 +1,6 @@
 ---
 title: Mirror AI
-date: 2026-03-01
+date: 2025-11-28
 tagline: 一个 AI 自我认识工具。
 url: https://www.mirrorai.ca/
 linkText: 访问 mirrorai.ca →

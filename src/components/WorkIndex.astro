@@ -23,6 +23,10 @@ const items = [
   ...frames.map((w) => ({ w, kind: w.data.kind, href: localize('/frames/', lang) })),
   ...build.map((w) => ({ w, kind: w.data.featured ? 'App' : '项目', href: localize('/build/', lang) })),
 ].sort((a, b) => b.w.data.date.getTime() - a.w.data.date.getTime());
+
+// 日期显示成 2026.11.08（中英文一样）。按 UTC 取，避免本地时区把日子往前挪一天
+const pad = (n: number) => String(n).padStart(2, '0');
+const formatDate = (d: Date) => `${d.getUTCFullYear()}.${pad(d.getUTCMonth() + 1)}.${pad(d.getUTCDate())}`;
 ---
 
 <div class="head">
@@ -42,7 +46,7 @@ const items = [
             </span>
             <span class="row-sub">{kindLabel(item.kind, lang)}</span>
           </span>
-          <span class="row-meta latin">{item.w.data.date.getFullYear()}</span>
+          <time class="row-meta latin" datetime={item.w.data.date.toISOString().slice(0, 10)}>{formatDate(item.w.data.date)}</time>
         </>
       );
       return (
