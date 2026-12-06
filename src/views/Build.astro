@@ -17,9 +17,10 @@ const Why = featured && (await render(featured.entry)).Content;
 const textLang = (w: { contentLang: 'zh' | 'en' }) => (w.contentLang === lang ? undefined : htmlLang(w.contentLang));
 const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
 
-// 截图：把图片放进 src/assets/build/，文件名和作品一致（如 mirror-ai.png / .jpg / .webp），自动压缩显示
+// 截图：把图片放进 src/assets/build/，文件名和作品一致（如 mirror-ai.png / .jpg / .webp / .svg），自动压缩显示
+// 同名文件只放一个
 // 没有图片时显示占位框
-const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/build/*.{png,jpg,jpeg,webp,avif}', { eager: true });
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/build/*.{png,jpg,jpeg,webp,avif,svg}', { eager: true });
 const slug = featured?.entry.id.split('/').slice(1).join('/');
 const shot = slug && Object.entries(shots).find(([p]) => p.replace(/^.*\//, '').replace(/\.[^.]+$/, '') === slug)?.[1].default;
 ---
