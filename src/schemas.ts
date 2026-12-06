@@ -46,6 +46,7 @@ export const schemas = {
     date: z.coerce.date(),
     tagline: z.string(),
     url: z.url().optional(),
+    linkText: z.string().optional(), // 外链文字，不写就是「访问 + 标题 →」
     featured: z.boolean().optional(),
     features: z.array(z.string()).optional(),
     screenshot: z.string().optional(),
