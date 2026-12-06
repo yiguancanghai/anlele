@@ -19,10 +19,11 @@ const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
 
 // 截图：把图片放进 src/assets/build/，文件名和作品一致（如 mirror-ai.png / .jpg / .webp / .svg），自动压缩显示
 // 同名文件只放一个
-// 没有图片时显示占位框
+// 没有图片时不显示手机框，只留一颗细线橙圈
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/build/*.{png,jpg,jpeg,webp,avif,svg}', { eager: true });
 const slug = featured?.entry.id.split('/').slice(1).join('/');
 const shot = slug && Object.entries(shots).find(([p]) => p.replace(/^.*\//, '').replace(/\.[^.]+$/, '') === slug)?.[1].default;
+const hasShot = Boolean(shot || featured?.data.screenshot);
 ---
 
 <Base title={t('nav.build')} description={t('build.sub')}>
@@ -33,15 +34,17 @@ const shot = slug && Object.entries(shots).find(([p]) => p.replace(/^.*\//, '').
     {
       featured && Why && (
         <div class="featured rise" style="--i: 2">
-          <div class="phone">
-            {shot ? (
-              <Image src={shot} alt={`${featured.data.title} ${t('build.screenshot')}`} width={560} loading="lazy" />
-            ) : featured.data.screenshot ? (
-              <img src={featured.data.screenshot} alt={`${featured.data.title} ${t('build.screenshot')}`} loading="lazy" />
-            ) : (
-              <span>{t('build.screenshot')}</span>
-            )}
-          </div>
+          {hasShot ? (
+            <div class="phone">
+              {shot ? (
+                <Image src={shot} alt={`${featured.data.title} ${t('build.screenshot')}`} width={560} loading="lazy" />
+              ) : (
+                <img src={featured.data.screenshot} alt={`${featured.data.title} ${t('build.screenshot')}`} loading="lazy" />
+              )}
+            </div>
+          ) : (
+            <span class="mark" aria-hidden="true" />
+          )}
           <div class="info">
             <h2 class="latin">
               {featured.data.title}
@@ -107,6 +110,16 @@ const shot = slug && Object.entries(shots).find(([p]) => p.replace(/^.*\//, '').
     gap: 72px;
     align-items: start;
     margin-top: 72px;
+  }
+
+  /* 没有截图时：一颗细线空心圆，和首页落日、页眉深浅按钮同形 */
+  .mark {
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin: 12px auto 0;
+    border: 1px solid var(--acc);
+    border-radius: 50%;
   }
 
   /* 手机比例的截图框 */
@@ -192,6 +205,10 @@ const shot = slug && Object.entries(shots).find(([p]) => p.replace(/^.*\//, '').
 
     .phone {
       width: min(240px, 70%);
+    }
+
+    .mark {
+      margin: 0;
     }
   }
 </style>
