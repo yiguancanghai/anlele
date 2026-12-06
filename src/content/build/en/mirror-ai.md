@@ -7,4 +7,4 @@ features:
   - A journey that keeps unfolding — Now → Explore → Insights → Mind → Evolution
 ---
 
-Not an answer. A mirror. It doesn't diagnose, and it isn't a replacement for professional therapy. It simply helps you take a second look at yourself — why silence makes you feel you did something wrong, why you start procrastinating right before you succeed.
+Through conversation, see the patterns in your thoughts, feelings and beliefs: where they come from, how they work in what you are living now, and how they shape the way you will see the world.
